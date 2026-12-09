@@ -10,7 +10,7 @@
 		title = "Enable Radxa Camera 12M 577 on CAM0";
 		compatible = "radxa,rock-5-itx";
 		category = "camera";
-		exclusive = "GPIO1_B0", "csi2_dphy0", "i2c3", "rkisp_unite";
+		exclusive = "GPIO1_B0", "csi2_dphy0", "i2c3";
 		description = "Enable Radxa Camera 12M 577 on CAM0.";
 	};
 };
@@ -58,7 +58,6 @@
 
 &csi2_dphy0 {
 	status = "okay";
-	rockchip,clk-phase = <0>;
 
 	ports {
 		#address-cells = <1>;
@@ -139,7 +138,7 @@
 
 	port {
 		mipi_lvds2_sditf: endpoint {
-			remote-endpoint = <&isp0_vir0>;
+			remote-endpoint = <&isp0_vir2>;
 		};
 	};
 };
@@ -149,38 +148,21 @@
 };
 
 &isp0_mmu {
-	status = "disabled";
+	status = "okay";
 };
 
 &rkisp0 {
-	status = "disabled";
-};
-
-&isp1_mmu {
-	status = "disabled";
-};
-
-&rkisp1 {
-	status = "disabled";
-};
-
-&rkisp_unite_mmu {
 	status = "okay";
 };
 
-&rkisp_unite {
+&rkisp0_vir2 {
 	status = "okay";
-};
-
-&rkisp0_vir0 {
-	status = "okay";
-	rockchip,hw = <&rkisp_unite>;
 
 	port {
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		isp0_vir0: endpoint@0 {
+		isp0_vir2: endpoint@0 {
 			reg = <0>;
 			remote-endpoint = <&mipi_lvds2_sditf>;
 		};
